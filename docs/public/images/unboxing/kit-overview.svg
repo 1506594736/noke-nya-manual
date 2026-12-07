@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <style>
+      .bg { fill: #f6f9f9; }
+      .frame { fill: #ffffff; stroke: #d7e4e2; stroke-width: 2; rx: 14; }
+      .title { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; font-size: 20px; font-weight: 700; fill: #152527; }
+      .sub { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; font-size: 13px; fill: #5c7174; }
+      .badge-bg { fill: #087f78; }
+      .badge-txt { font-family: "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .label { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #182b2e; }
+      .hint { font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; font-size: 12px; fill: #5f7477; }
+      .device { fill: #202e31; stroke: #10191b; stroke-width: 1.5; }
+      .metal { fill: #d4a63f; stroke: #9a741f; stroke-width: 1.2; }
+      .strap { fill: #2f3e42; }
+      .placeholder-pill { fill: #e9f5f4; stroke: #99d3ce; stroke-width: 1; }
+      .placeholder-txt { font-family: "Microsoft YaHei UI", sans-serif; font-size: 12px; font-weight: 600; fill: #075954; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="520" rx="16" />
+  <text class="title" x="32" y="42">开箱全家福示意图（后续可替换为你的实拍俯视图）</text>
+  <text class="sub" x="32" y="64">编号 A–H 与下方可勾选清单一一对应，方便拆箱时快速辨认每一件配件</text>
+  <rect class="placeholder-pill" x="720" y="24" width="208" height="30" rx="15" />
+  <text class="placeholder-txt" x="824" y="43" text-anchor="middle">可替换图片：unboxing-kit.svg</text>
+
+  <!-- A: 追踪器 -->
+  <rect class="frame" x="32" y="88" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="56" cy="112" r="14" />
+  <text class="badge-txt" x="56" y="112">A</text>
+  <text class="label" x="78" y="117">追踪器本体 ×6/8/10</text>
+  <g transform="translate(64,140)">
+    <rect class="device" x="0" y="0" width="44" height="34" rx="6" />
+    <circle cx="34" cy="10" r="3" fill="#39c4a7" />
+    <rect class="device" x="54" y="0" width="44" height="34" rx="6" />
+    <circle cx="88" cy="10" r="3" fill="#39c4a7" />
+    <rect class="device" x="108" y="0" width="44" height="34" rx="6" />
+    <circle cx="142" cy="10" r="3" fill="#39c4a7" />
+    <rect class="device" x="26" y="44" width="44" height="34" rx="6" />
+    <circle cx="60" cy="54" r="3" fill="#39c4a7" />
+    <rect class="device" x="82" y="44" width="44" height="34" rx="6" />
+    <circle cx="116" cy="54" r="3" fill="#39c4a7" />
+  </g>
+  <text class="hint" x="48" y="256">侧面带 SW0 键与指示灯</text>
+
+  <!-- B: 接收器 -->
+  <rect class="frame" x="260" y="88" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="284" cy="112" r="14" />
+  <text class="badge-txt" x="284" y="112">B</text>
+  <text class="label" x="306" y="117">2.4G 接收器 ×1</text>
+  <g transform="translate(310,148)">
+    <rect class="metal" x="44" y="0" width="20" height="18" rx="3" />
+    <rect class="device" x="16" y="18" width="76" height="62" rx="8" />
+    <text x="54" y="54" text-anchor="middle" fill="#e9f3f2" font-size="11" font-family="Segoe UI" font-weight="700">2.4G RX</text>
+    <rect x="8" y="34" width="8" height="16" rx="2" fill="#d39a18" />
+    <text x="-8" y="46" text-anchor="end" font-size="10" fill="#9a6500" font-family="Segoe UI">SWO</text>
+    <rect x="44" y="80" width="20" height="10" rx="2" fill="#7c9194" />
+  </g>
+  <text class="hint" x="276" y="256">顶部金螺口装天线，底部插 USB</text>
+
+  <!-- C: 天线 -->
+  <rect class="frame" x="488" y="88" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="512" cy="112" r="14" />
+  <text class="badge-txt" x="512" y="112">C</text>
+  <text class="label" x="534" y="117">接收器天线 ×1</text>
+  <g transform="translate(584,132)">
+    <rect class="device" x="4" y="0" width="12" height="84" rx="6" />
+    <rect class="metal" x="2" y="82" width="16" height="16" rx="2" />
+  </g>
+  <text class="hint" x="504" y="256">拧在 B 接收器顶部螺口上</text>
+
+  <!-- D: 充电底座 -->
+  <rect class="frame" x="716" y="88" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="740" cy="112" r="14" />
+  <text class="badge-txt" x="740" y="112">D</text>
+  <text class="label" x="762" y="117">充电底座 ×1</text>
+  <g transform="translate(744,152)">
+    <rect class="device" x="0" y="10" width="156" height="62" rx="10" />
+    <rect x="14" y="22" width="22" height="36" rx="4" fill="#32464a" />
+    <rect x="42" y="22" width="22" height="36" rx="4" fill="#32464a" />
+    <rect x="70" y="22" width="22" height="36" rx="4" fill="#32464a" />
+    <rect x="98" y="22" width="22" height="36" rx="4" fill="#32464a" />
+    <rect x="126" y="22" width="18" height="36" rx="4" fill="#32464a" />
+    <circle cx="-4" cy="40" r="6" fill="#087f78" />
+  </g>
+  <text class="hint" x="732" y="256">充电 + 左侧 SW0 一键批量开机</text>
+
+  <!-- E: GoPro 胸挂 -->
+  <rect class="frame" x="32" y="298" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="56" cy="322" r="14" />
+  <text class="badge-txt" x="56" y="322">E</text>
+  <text class="label" x="78" y="327">GoPro 胸挂 ×1</text>
+  <g transform="translate(88,350)">
+    <path d="M22 0 L22 44 M78 0 L78 44 M6 54 L94 54" stroke="#2f3e42" stroke-width="10" stroke-linecap="round" />
+    <rect class="device" x="26" y="32" width="48" height="40" rx="7" />
+    <rect x="38" y="42" width="24" height="20" rx="3" fill="#087f78" />
+  </g>
+  <text class="hint" x="48" y="466">固定胸部追踪器在胸口正中</text>
+
+  <!-- F: 绑带 -->
+  <rect class="frame" x="260" y="298" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="284" cy="322" r="14" />
+  <text class="badge-txt" x="284" y="322">F</text>
+  <text class="label" x="306" y="327">3 种长度绑带</text>
+  <g transform="translate(284,358)">
+    <rect class="strap" x="0" y="0" width="76" height="14" rx="7" />
+    <text class="hint" x="86" y="11">30 cm 小腿/臂</text>
+    <rect class="strap" x="0" y="28" width="108" height="14" rx="7" />
+    <text class="hint" x="116" y="39">56 cm 大腿</text>
+    <rect class="strap" x="0" y="56" width="136" height="14" rx="7" />
+    <text class="hint" x="142" y="67">86 cm 髋</text>
+  </g>
+  <text class="hint" x="276" y="466">带硅胶防滑条的一面朝向身体</text>
+
+  <!-- G: 卡扣 -->
+  <rect class="frame" x="488" y="298" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="512" cy="322" r="14" />
+  <text class="badge-txt" x="512" y="322">G</text>
+  <text class="label" x="534" y="327">配套卡扣 ×6/8/10</text>
+  <g transform="translate(534,358)">
+    <rect class="device" x="0" y="6" width="54" height="54" rx="8" />
+    <rect x="10" y="16" width="34" height="34" rx="4" fill="none" stroke="#39c4a7" stroke-width="2.5" />
+    <rect class="device" x="68" y="12" width="44" height="42" rx="6" />
+    <line x1="76" y1="33" x2="104" y2="33" stroke="#e9f3f2" stroke-width="3" />
+  </g>
+  <text class="hint" x="504" y="466">追踪器滑入卡扣后再固定到绑带</text>
+
+  <!-- H: 贴纸 -->
+  <rect class="frame" x="716" y="298" width="212" height="190" rx="12" />
+  <circle class="badge-bg" cx="740" cy="322" r="14" />
+  <text class="badge-txt" x="740" y="322">H</text>
+  <text class="label" x="762" y="327">部位贴纸 ×1 张</text>
+  <g transform="translate(756,352)">
+    <rect x="0" y="0" width="130" height="82" rx="8" fill="#eef6f5" stroke="#087f78" stroke-width="1.5" stroke-dasharray="4 3" />
+    <rect x="12" y="14" width="48" height="22" rx="4" fill="#087f78" />
+    <text x="36" y="29" text-anchor="middle" fill="#fff" font-size="11" font-family="Microsoft YaHei UI">胸部</text>
+    <rect x="70" y="14" width="48" height="22" rx="4" fill="#087f78" />
+    <text x="94" y="29" text-anchor="middle" fill="#fff" font-size="11" font-family="Microsoft YaHei UI">髋部</text>
+    <rect x="12" y="46" width="48" height="22" rx="4" fill="#2d6a66" />
+    <text x="36" y="61" text-anchor="middle" fill="#fff" font-size="11" font-family="Microsoft YaHei UI">左大腿</text>
+    <rect x="70" y="46" width="48" height="22" rx="4" fill="#2d6a66" />
+    <text x="94" y="61" text-anchor="middle" fill="#fff" font-size="11" font-family="Microsoft YaHei UI">右大腿</text>
+  </g>
+  <text class="hint" x="732" y="466">建议第 4 步分配点位后再贴</text>
+</svg>

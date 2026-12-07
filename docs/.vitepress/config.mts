@@ -8,6 +8,13 @@ export default defineConfig({
   // 无后缀链接会导致 404，且 OSS 对无后缀文件不返回 text/html。
   cleanUrls: false,
   lastUpdated: true,
+  vite: {
+    server: {
+      watch: {
+        ignored: ['**/*.tmpdir/**', '**/*.tmp'],
+      },
+    },
+  },
   head: [
     ['meta', { name: 'theme-color', content: '#0b8f87' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
@@ -39,7 +46,7 @@ export default defineConfig({
       description: 'Neko Nya Slime 追踪器中文使用说明、固件与故障排查。',
       themeConfig: {
         nav: [
-          { text: '快速开始', link: '/guide/quick-start' },
+          { text: '从零开始', link: '/guide/unboxing' },
           { text: '常见问题', link: '/info/faq' },
           { text: '故障排查', link: '/support/troubleshooting' },
           { text: '下载', link: '/support/downloads' },
@@ -47,37 +54,33 @@ export default defineConfig({
         ],
         sidebar: [
           {
-            text: '产品信息',
-            items: [
-              { text: '套餐与兼容性', link: '/info/product' },
-              { text: '常见问题', link: '/info/faq' },
-            ],
-          },
-          {
-            text: '开始使用',
+            text: '首次上手（按顺序做）',
             items: [
               { text: '说明书首页', link: '/' },
-              { text: '快速开始', link: '/guide/quick-start' },
-              { text: '组装与佩戴', link: '/guide/assembly' },
-              { text: '充电与按键', link: '/guide/charging-controls' },
-              { text: '新增或更换追踪器', link: '/guide/add-tracker' },
+              { text: '1. 开箱与认识配件', link: '/guide/unboxing' },
+              { text: '2. 组装接收器与开机', link: '/guide/quick-start' },
+              { text: '3. 组装与佩戴', link: '/guide/assembly' },
+              { text: '4. 配置 SlimeVR', link: '/software/' },
+              { text: '5. VRChat 配置', link: '/software/vrchat' },
+              { text: '6. 持续校准', link: '/device/continuous-calibration' },
             ],
           },
           {
-            text: '软件与设备',
+            text: '日常与进阶',
             items: [
-              { text: 'SlimeVR 软件使用', link: '/software/' },
-              { text: 'VRChat 配置', link: '/software/vrchat' },
-              { text: '持续校准', link: '/device/continuous-calibration' },
+              { text: '充电、按键与指示灯', link: '/guide/charging-controls' },
+              { text: '新增或更换追踪器', link: '/guide/add-tracker' },
+              { text: '设备校准', link: '/device/calibration' },
               { text: '固件更新', link: '/device/firmware' },
               { text: '磁力计', link: '/device/magnetometer' },
-              { text: '设备校准', link: '/device/calibration' },
             ],
           },
           {
-            text: '帮助与支持',
+            text: '购买与支持',
             items: [
               { text: '故障排查', link: '/support/troubleshooting' },
+              { text: '常见问题', link: '/info/faq' },
+              { text: '套餐与兼容性', link: '/info/product' },
               { text: '购买与加购', link: '/support/buy' },
               { text: '维修与寄修', link: '/support/repair' },
               { text: '下载中心', link: '/support/downloads' },
@@ -109,7 +112,7 @@ export default defineConfig({
       description: 'Neko Nya Slime tracker manual — setup, wearing, software, firmware and troubleshooting.',
       themeConfig: {
         nav: [
-          { text: 'Quick Start', link: '/en/guide/quick-start' },
+          { text: 'Start Here', link: '/en/guide/unboxing' },
           { text: 'FAQ', link: '/en/info/faq' },
           { text: 'Troubleshooting', link: '/en/support/troubleshooting' },
           { text: 'Downloads', link: '/en/support/downloads' },
@@ -117,37 +120,33 @@ export default defineConfig({
         ],
         sidebar: [
           {
-            text: 'Product Info',
-            items: [
-              { text: 'Packages & Compatibility', link: '/en/info/product' },
-              { text: 'FAQ', link: '/en/info/faq' },
-            ],
-          },
-          {
-            text: 'Getting Started',
+            text: 'First-Time Setup (In Order)',
             items: [
               { text: 'Manual Home', link: '/en/' },
-              { text: 'Quick Start', link: '/en/guide/quick-start' },
-              { text: 'Assembly & Wearing', link: '/en/guide/assembly' },
-              { text: 'Charging & Buttons', link: '/en/guide/charging-controls' },
-              { text: 'Add or Replace Trackers', link: '/en/guide/add-tracker' },
+              { text: '1. Unboxing & Parts', link: '/en/guide/unboxing' },
+              { text: '2. Receiver & Power On', link: '/en/guide/quick-start' },
+              { text: '3. Assembly & Wearing', link: '/en/guide/assembly' },
+              { text: '4. SlimeVR Software', link: '/en/software/' },
+              { text: '5. VRChat Setup', link: '/en/software/vrchat' },
+              { text: '6. Continuous Calibration', link: '/en/device/continuous-calibration' },
             ],
           },
           {
-            text: 'Software & Device',
+            text: 'Daily Use & Advanced',
             items: [
-              { text: 'SlimeVR Software', link: '/en/software/' },
-              { text: 'VRChat Setup', link: '/en/software/vrchat' },
-              { text: 'Continuous Calibration', link: '/en/device/continuous-calibration' },
+              { text: 'Charging, Buttons & LEDs', link: '/en/guide/charging-controls' },
+              { text: 'Add or Replace Trackers', link: '/en/guide/add-tracker' },
+              { text: 'Device Calibration', link: '/en/device/calibration' },
               { text: 'Firmware Update', link: '/en/device/firmware' },
               { text: 'Magnetometer', link: '/en/device/magnetometer' },
-              { text: 'Device Calibration', link: '/en/device/calibration' },
             ],
           },
           {
             text: 'Help & Support',
             items: [
               { text: 'Troubleshooting', link: '/en/support/troubleshooting' },
+              { text: 'FAQ', link: '/en/info/faq' },
+              { text: 'Packages & Compatibility', link: '/en/info/product' },
               { text: 'Buy & Add-on', link: '/en/support/buy' },
               { text: 'Repair & RMA', link: '/en/support/repair' },
               { text: 'Downloads', link: '/en/support/downloads' },

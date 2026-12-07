@@ -18,7 +18,10 @@ Applies when adding extra points, replacing a single tracker, or reconfiguring a
 5. Repeat the steps for each device you need to add; do not repeatedly clear the receiver pairing records.
 
 ::: tip Pairing-mode indicator lights
-While in pairing mode, both the receiver and the tracker show a **blinking blue light** to indicate they are waiting to pair (the tracker blinks once per second). Once pairing completes, the tracker light switches to **green blinking quickly 4 times**. Keep the tracker close to the receiver during pairing.
+- **New firmware (261120+)**: Unpaired, pairing, and reconnecting all blink **blue once every 2 s** (triple-pressing `SW0` flashes cyan once first). On success, the LED stays dark for ~0.6 s, then **blinks green quickly 4 times** (2 amber flashes mean pairing failed to save).
+- **Legacy firmware (≤260910)**: Blinks blue once per second while pairing, then green quickly 4 times on success.
+
+Keep the tracker close to the receiver during pairing.
 :::
 
 ::: warning Contact support if unsure

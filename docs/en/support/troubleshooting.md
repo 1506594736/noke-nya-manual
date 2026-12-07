@@ -35,9 +35,13 @@ Choose an entry based on the symptom you see. After each step, re-check whether 
 ## Drift Is Too Fast
 
 1. Confirm the trackers are secured and not sliding on clothing.
-2. Re-run device calibration.
-3. Re-run the full reset and wearing calibration.
+2. **Re-run gyroscope (IMU) calibration**: keep the trackers powered on, seat them in the charging dock on a flat, stable surface, and **press the `SW0` button on the left side of the dock twice** (or double-press each tracker's side `SW0`). Do not touch or bump the desk until the LED flashes green 4 times (see [Device Calibration](/en/device/calibration)).
+3. Re-run Full Reset and Mounting Reset (and confirm [Continuous Calibration](/en/device/continuous-calibration) is enabled).
 4. Move away from obvious magnetic or mechanical vibration interference.
+
+::: warning Winter / Cold Room Thermal Drift Note (30°C – 40°C)
+In **winter or cold rooms**, the large temperature gap between the room and your body can cause **sensor thermal drift** if calibrated cold. Wear or warm the trackers up to **30°C – 40°C** first (check each tracker's temperature in SlimeVR List View), then quickly place them back in the charging dock and press the left `SW0` button twice to recalibrate.
+:::
 
 ## Can't Crouch or Head Height Is Locked
 

@@ -1,126 +1,109 @@
-# SlimeVR Software
+# Step 4: Configure SlimeVR Software
 
-The images and order on this page follow the original WPS tutorial. For first-time use, we recommend completing a 6-point setup first, then adding points once you are familiar with wearing, assignment and calibration.
+<StepMeta
+  scene="On PC Desktop"
+  duration="~5 min"
+  frequency="First-time setup only"
+  summary="Install SlimeVR free from Steam, assign each tracker to its body part (applying the included stickers as you go), and apply recommended filter settings."
+/>
 
-## Download & Install
+## 1. Download & Install from Steam
 
-Get the software from the [official SlimeVR website](https://slimevr.dev/). Before installing, we recommend closing SteamVR, VRChat and other software that may use related components.
+Search for **SlimeVR** on **Steam** and install it for free ([open on Steam](https://store.steampowered.com/app/3679540/SlimeVR/)). Close SteamVR and VRChat before installing.
 
-::: tip Download issues
-You can join the [NekoNya Slime Tracker after-sales QQ group](https://qm.qq.com/q/AFd83favza) to get a verified offline installer. Do not use firmware or installers from unknown sources.
-:::
+## 2. First Launch & Language
 
-## First Launch & Language
-
-1. On the first launch of SlimeVR, open the language menu at the bottom right of the welcome screen.
+1. On first launch, open the language menu at the bottom right of the welcome screen.
 
    <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-01.png" alt="SlimeVR first-time welcome screen" /><figcaption>The welcome screen when SlimeVR opens for the first time.</figcaption></figure>
+     <figure><img src="/images/software/step-01.png" alt="SlimeVR welcome screen" /><figcaption>First-time welcome screen.</figcaption></figure>
      <figure><img src="/images/software/step-02.png" alt="SlimeVR language menu" /><figcaption>Open the language menu at the bottom right.</figcaption></figure>
    </div>
 
-2. Choose your language, then click "I agree".
+2. Choose your language and click **I agree**.
 
    <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-03.png" alt="SlimeVR language selection" /><figcaption>Choose your language.</figcaption></figure>
+     <figure><img src="/images/software/step-03.png" alt="SlimeVR language selection" /><figcaption>Select your preferred language.</figcaption></figure>
      <figure><img src="/images/software/step-04.png" alt="SlimeVR agree button" /><figcaption>Confirm and continue.</figcaption></figure>
    </div>
 
-3. Click "I'm ready". After connecting the 2.4G receiver, you can press `ESC` at the top right to skip unfinished wizard steps.
+3. Click **I'm ready**. Once your 2.4G receiver is plugged in, press `ESC` at the top right to skip the remaining wizard pages.
 
    <div class="manual-image-grid manual-image-grid--two">
      <figure><img src="/images/software/step-05.png" alt="SlimeVR I am ready button" /><figcaption>Click "I'm ready".</figcaption></figure>
-     <figure><img src="/images/software/step-06.png" alt="SlimeVR receiver connection wizard" /><figcaption>After connecting the receiver, you can skip with ESC.</figcaption></figure>
+     <figure><img src="/images/software/step-06.png" alt="SlimeVR receiver wizard" /><figcaption>Press ESC to skip once the receiver is connected.</figcaption></figure>
    </div>
 
-## Power On & Detect Trackers
+## 3. Verify All Trackers Appear
 
-1. Place the trackers into the charging dock one by one and press the dock `SW0` button once to power them on in batch.
-2. Back in SlimeVR, you should normally see unassigned trackers.
+On the main screen, all powered-on trackers should appear as unassigned devices.
 
-   <div class="manual-image-grid manual-image-grid--single">
-     <figure><img src="/images/software/step-07.png" alt="SlimeVR showing unassigned trackers" /><figcaption>Unassigned trackers appear after skipping the wizard.</figcaption></figure>
-   </div>
+<div class="manual-image-grid manual-image-grid--single">
+  <figure><img src="/images/software/step-07.png" alt="SlimeVR showing unassigned trackers" /><figcaption>Unassigned trackers appear right after skipping the wizard.</figcaption></figure>
+</div>
 
-3. If no devices appear, first confirm the receiver, antenna, tracker battery and power state, then see [Troubleshooting](/en/support/troubleshooting).
+> No devices showing? Check your receiver USB connection and tracker LEDs, or see [Troubleshooting](/en/support/troubleshooting).
 
-## Assigning Trackers
+## 4. Assign Body Points & Apply Stickers
 
-1. In the tracker assignment screen, choose the number of points you purchased; for 6 points, we recommend enabling mirror display.
-
-   <div class="manual-image-grid manual-image-grid--single">
-     <figure><img src="/images/software/step-08.png" alt="SlimeVR tracker assignment selection" /><figcaption>Open tracker assignment and choose the number of points.</figcaption></figure>
-   </div>
-
-2. When switching from the default 5 points to 6, a hip point appears on the skeleton.
-
-   <div class="manual-image-grid manual-image-grid--single">
-     <figure><img src="/images/software/step-09.png" alt="SlimeVR hip point in the six-point setup" /><figcaption>The six-point setup adds a hip point.</figcaption></figure>
-   </div>
-
-3. Click a white dot on the skeleton or a body-part name, then pick the device from the connected tracker list.
-
-   <div class="manual-image-grid manual-image-grid--single">
-     <figure><img src="/images/software/step-10.png" alt="SlimeVR selecting the hip tracker" /><figcaption>Click the hip point to select a device.</figcaption></figure>
-   </div>
-
-4. If you are unsure which device is which, gently shake it; the corresponding device shows a purple glow. You can also lightly tap the device twice as prompted.
+1. Open tracker assignment and choose your kit count (for **6 points**, enable mirrored view so the hip point appears).
 
    <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-11.png" alt="SlimeVR tracker state before shaking" /><figcaption>Device state before shaking.</figcaption></figure>
-     <figure><img src="/images/software/step-12.png" alt="SlimeVR purple glow while shaking a device" /><figcaption>A purple glow appears when a device is shaken.</figcaption></figure>
+     <figure><img src="/images/software/step-08.png" alt="SlimeVR tracker assignment count" /><figcaption>Select your tracker count.</figcaption></figure>
+     <figure><img src="/images/software/step-09.png" alt="SlimeVR 6-point hip slot" /><figcaption>6-point layout adds the hip slot.</figcaption></figure>
    </div>
 
-5. Do not assign trackers to the head, left hand or right hand — those positions are handled by the headset and controllers.
-
-   <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-13.png" alt="SlimeVR six-point assignment complete" /><figcaption>Verify all positions after assigning.</figcaption></figure>
-     <figure><img src="/images/software/step-14.png" alt="SlimeVR main screen after assignment" /><figcaption>Continue with the software settings after assigning.</figcaption></figure>
-   </div>
-
-## Recommended Software Settings
-
-1. Click "Settings" at the bottom left and scroll to the bottom of the SlimeVR settings page.
-
-   <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-15.png" alt="SlimeVR settings entry" /><figcaption>Enter settings from the bottom left.</figcaption></figure>
-     <figure><img src="/images/software/step-16.png" alt="Bottom of the SlimeVR settings page" /><figcaption>Enter SlimeVR settings and scroll to the bottom.</figcaption></figure>
-   </div>
-
-2. Turn off "Tap to reset yaw".
-
-   <div class="manual-image-grid manual-image-grid--single">
-     <figure><img src="/images/software/step-17.png" alt="SlimeVR turning off tap to reset yaw" /><figcaption>Turn off tap to reset yaw.</figcaption></figure>
-   </div>
-
-3. Go to "Tracker settings", change the prediction to Smooth, and start with a filter strength around 40% to 50%.
-
-   <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-18.png" alt="SlimeVR tracker settings entry" /><figcaption>Open tracker settings.</figcaption></figure>
-     <figure><img src="/images/software/step-19.png" alt="SlimeVR smooth prediction and filter strength settings" /><figcaption>Set smooth prediction and filter strength.</figcaption></figure>
-   </div>
-
-4. Go to "Behavior", enable developer mode and "show more info".
-
-   <div class="manual-image-grid manual-image-grid--two">
-     <figure><img src="/images/software/step-20.png" alt="SlimeVR behavior settings entry" /><figcaption>Enter behavior settings.</figcaption></figure>
-     <figure><img src="/images/software/step-21.png" alt="SlimeVR developer mode and show more info" /><figcaption>Enable developer mode and more info.</figcaption></figure>
-   </div>
-
-5. Return to the main screen and switch to the list view to see battery, version and connection state.
+2. Click a white body dot and select the matching tracker. **Unsure which tracker is which? Gently shake or double-tap it** — it will glow **purple** in the list.
 
    <div class="manual-image-grid manual-image-grid--three">
-     <figure><img src="/images/software/step-22.png" alt="Returning to the SlimeVR main screen" /><figcaption>Return to the main screen.</figcaption></figure>
-     <figure><img src="/images/software/step-23.png" alt="SlimeVR switching to list view" /><figcaption>Switch to list view.</figcaption></figure>
-     <figure><img src="/images/software/step-24.png" alt="SlimeVR list view device details" /><figcaption>Detailed device info after setup.</figcaption></figure>
+     <figure><img src="/images/software/step-10.png" alt="SlimeVR picking hip tracker" /><figcaption>Click a body slot to assign.</figcaption></figure>
+     <figure><img src="/images/software/step-11.png" alt="SlimeVR idle tracker state" /><figcaption>Idle state.</figcaption></figure>
+     <figure><img src="/images/software/step-12.png" alt="SlimeVR purple highlight on shake" /><figcaption>Purple glow when shaken or tapped.</figcaption></figure>
    </div>
 
-## Before Each Use
+::: tip Best time to apply stickers
+As soon as you assign a tracker, **stick the matching included body-part label on it** so you can wear every piece in seconds next time.
+:::
 
-Confirm the trackers are sufficiently charged, the area around the receiver is clear, and the devices are assigned to the correct positions. After re-wearing, run a full reset and wearing calibration — see [Device Calibration](/en/device/calibration).
+3. Confirm all points are assigned (**never assign Head, Left Hand, or Right Hand** — those come from your headset and controllers).
 
-## Success State
+   <div class="manual-image-grid manual-image-grid--two">
+     <figure><img src="/images/software/step-13.png" alt="SlimeVR 6-point assignment complete" /><figcaption>Verify all assigned slots.</figcaption></figure>
+     <figure><img src="/images/software/step-14.png" alt="SlimeVR home after assignment" /><figcaption>Continue to recommended settings below.</figcaption></figure>
+   </div>
 
-<span class="state-ok">Normal:</span> the software shows the expected number of trackers, and the trackers in the interface move in sync with your body.
+## 5. Recommended Settings (One-Time)
 
-<span class="state-check">Needs checking:</span> devices show as connected but do not move, the count is incomplete, orientation is reversed, or drift is obvious soon after.
+1. Open **Settings** (bottom left), scroll down, and **turn OFF "Tap to reset yaw"**.
+
+   <div class="manual-image-grid manual-image-grid--three">
+     <figure><img src="/images/software/step-15.png" alt="SlimeVR settings entry" /><figcaption>Open Settings at the bottom left.</figcaption></figure>
+     <figure><img src="/images/software/step-16.png" alt="SlimeVR settings bottom" /><figcaption>Scroll to the bottom.</figcaption></figure>
+     <figure><img src="/images/software/step-17.png" alt="Disable tap to reset yaw" /><figcaption>Disable tap to reset yaw.</figcaption></figure>
+   </div>
+
+2. Open **Tracker Settings**, set Filtering to **Smoothing**, and start intensity at **40% – 50%**.
+
+   <div class="manual-image-grid manual-image-grid--two">
+     <figure><img src="/images/software/step-18.png" alt="Tracker settings entry" /><figcaption>Open Tracker Settings.</figcaption></figure>
+     <figure><img src="/images/software/step-19.png" alt="Smoothing and filter strength" /><figcaption>Set Smoothing and 40%–50% intensity.</figcaption></figure>
+   </div>
+
+3. Open **Behavior**, enable **Developer Mode** and **Show More Information**.
+
+   <div class="manual-image-grid manual-image-grid--two">
+     <figure><img src="/images/software/step-20.png" alt="Behavior settings entry" /><figcaption>Open Behavior settings.</figcaption></figure>
+     <figure><img src="/images/software/step-21.png" alt="Enable developer mode" /><figcaption>Enable Developer Mode & Show More Info.</figcaption></figure>
+   </div>
+
+4. Return to Home and switch to **List View** to see battery, ping, and firmware clearly.
+
+   <div class="manual-image-grid manual-image-grid--three">
+     <figure><img src="/images/software/step-22.png" alt="Return to Home" /><figcaption>Return to Home.</figcaption></figure>
+     <figure><img src="/images/software/step-23.png" alt="Switch to list view" /><figcaption>Switch to List View.</figcaption></figure>
+     <figure><img src="/images/software/step-24.png" alt="List view tracker details" /><figcaption>Battery and connection overview.</figcaption></figure>
+   </div>
+
+<div class="step-done-bar">
+  <strong>Done when:</strong> All trackers appear assigned in List View, stickers are applied, and moving a tracker moves its icon in SlimeVR.
+</div>

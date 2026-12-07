@@ -8,14 +8,14 @@ interface Step {
   en: string
 }
 
-// 首次使用线性流程：从确认配件到进入 VRChat，一路"下一步"走完
+// 首次使用线性流程：从开箱清点到持续校准，一路"下一步"走完
 const FLOW: Step[] = [
-  { path: '/info/product',        zh: '确认配件',     en: 'Check contents' },
-  { path: '/guide/quick-start',   zh: '连接与开机',   en: 'Connect & power on' },
-  { path: '/guide/assembly',      zh: '组装与佩戴',   en: 'Assembly & wearing' },
-  { path: '/software/',            zh: '配置 SlimeVR', en: 'Configure SlimeVR' },
-  { path: '/software/vrchat',     zh: 'VRChat 配置',  en: 'VRChat setup' },
-  { path: '/device/continuous-calibration', zh: '持续校准', en: 'Continuous calibration' },
+  { path: '/guide/unboxing',       zh: '开箱与认识配件', en: 'Unboxing & Parts' },
+  { path: '/guide/quick-start',    zh: '组装接收器与开机', en: 'Receiver & Power On' },
+  { path: '/guide/assembly',       zh: '组装与佩戴',     en: 'Assembly & Wearing' },
+  { path: '/software/',            zh: '配置 SlimeVR',   en: 'Configure SlimeVR' },
+  { path: '/software/vrchat',      zh: 'VRChat 配置',    en: 'VRChat Setup' },
+  { path: '/device/continuous-calibration', zh: '持续校准', en: 'Continuous Calibration' },
 ]
 
 const route = useRoute()

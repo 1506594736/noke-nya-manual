@@ -28,7 +28,7 @@
 .VPDoc img {
   max-width: 100%;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: zoom-in;
 }
 
@@ -97,10 +97,11 @@
   gap: 9px;
   padding: 0 18px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 10px;
   font-weight: 720;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
 }
+.manual-button:hover { transform: translateY(-1px); }
 
 .vp-doc .manual-button--primary { color: #fff; background: var(--vp-c-brand-1); }
 .vp-doc .manual-button--primary:hover { color: #fff; background: var(--vp-c-brand-2); }
@@ -125,7 +126,7 @@
   height: 430px;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--vp-c-bg-soft);
 }
 
@@ -181,29 +182,39 @@
 
 .manual-step-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   margin: 28px 0 0;
   padding: 0;
-  border-top: 1px solid var(--vp-c-divider);
-  border-bottom: 1px solid var(--vp-c-divider);
   list-style: none;
 }
 
-.manual-step-list li { min-width: 0; border-right: 1px solid var(--vp-c-divider); }
-.manual-step-list li:last-child { border-right: 0; }
+.manual-step-list li {
+  min-width: 0;
+  margin: 0;
+}
 .vp-doc .manual-step-list a {
-  min-height: 214px;
+  height: 100%;
+  min-height: 168px;
   display: grid;
   grid-template-columns: 28px 1fr 18px;
-  grid-template-rows: 30px auto;
+  grid-template-rows: 28px auto;
   align-content: start;
-  gap: 16px 12px;
-  padding: 24px 22px;
+  gap: 14px 12px;
+  padding: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
 }
 
-.vp-doc .manual-step-list a:hover { color: var(--vp-c-brand-1); background: var(--vp-c-bg-soft); }
+.vp-doc .manual-step-list a:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  transform: translateY(-2px);
+}
 .manual-step-number { color: #b47b12; font-size: 12px; font-weight: 800; }
 .manual-step-list a > svg:first-of-type { color: var(--vp-c-brand-1); }
 .manual-step-list a > svg:last-child { color: var(--vp-c-text-3); }
@@ -243,8 +254,10 @@
   display: grid;
   grid-template-columns: .85fr 1.15fr;
   gap: 38px;
-  padding: 32px;
-  border-left: 4px solid #d39a18;
+  padding: 28px 30px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 4px solid var(--vp-c-brand-1);
+  border-radius: 12px;
   background: var(--vp-c-bg-soft);
 }
 
@@ -295,7 +308,7 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--vp-c-bg-soft);
 }
 
@@ -355,8 +368,6 @@
   .manual-intro h1 { font-size: 46px; }
   .device-scene { max-width: 760px; height: 380px; }
   .manual-step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .manual-step-list li:nth-child(2) { border-right: 0; }
-  .manual-step-list li:nth-child(-n+2) { border-bottom: 1px solid var(--vp-c-divider); }
   .manual-support-band { grid-template-columns: 1fr; }
 }
 
@@ -375,9 +386,6 @@
   .computer-unit { right: 18px; bottom: 80px; padding: 13px 12px; }
   .section-heading--split { align-items: flex-start; flex-direction: column; gap: 12px; }
   .manual-step-list { grid-template-columns: 1fr; }
-  .manual-step-list li,
-  .manual-step-list li:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--vp-c-divider); }
-  .manual-step-list li:last-child { border-bottom: 0; }
   .vp-doc .manual-step-list a { min-height: 0; }
   .manual-entry-list { grid-template-columns: 1fr; }
   .vp-doc .manual-entry:nth-child(odd) { margin-right: 0; }
@@ -547,4 +555,883 @@
 }
 @media (max-width: 640px) {
   .linear-guide__btns { grid-template-columns: 1fr; }
+}
+
+/* 在 6 步新手流程页隐藏 VitePress 默认的上一页/下一页，避免与底部 LinearGuide 重复 */
+.VPDoc:has(.linear-guide) .VPDocFooter .prev-next {
+  display: none;
+}
+
+/* =========================================================
+   顶部新手进度条（SetupStepper）
+   ========================================================= */
+.setup-stepper {
+  margin-bottom: 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.setup-stepper__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.setup-stepper__kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-brand-1);
+}
+.setup-stepper__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+}
+.setup-stepper__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.setup-stepper__item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.setup-stepper__item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.setup-stepper__item a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.setup-stepper__dot {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--vp-c-text-2);
+}
+.setup-stepper__label {
+  white-space: nowrap;
+}
+.setup-stepper__item.is-done .setup-stepper__dot {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.setup-stepper__item.is-done a {
+  color: var(--vp-c-text-1);
+}
+.setup-stepper__item.is-active a {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.setup-stepper__item.is-active .setup-stepper__dot {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+/* =========================================================
+   交互式开箱清点卡（KitChecklist）
+   ========================================================= */
+.kit-checklist {
+  margin: 20px 0 28px;
+  padding: 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.kit-checklist__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kit-checklist__tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+}
+.kit-checklist__tab {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.kit-checklist__tab.is-active {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+.kit-checklist__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+}
+.kit-checklist__progress .is-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vp-c-brand-1);
+}
+.kit-checklist__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+.kit-checklist__reset:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.vp-doc .kit-checklist__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .kit-checklist__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.vp-doc .kit-checklist__card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+.vp-doc .kit-checklist__card.is-checked {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+.kit-checklist__card input[type='checkbox'] {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
+.kit-checklist__tag {
+  flex: 0 0 auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.kit-checklist__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.kit-checklist__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kit-checklist__row strong {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+.kit-checklist__qty {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+.kit-checklist__body p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.kit-checklist__banner {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   对 / 错双栏对比卡（DoDontCard）
+   ========================================================= */
+.do-dont {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 24px;
+}
+.do-dont__col {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+}
+.do-dont__col--do {
+  border-color: rgba(8, 127, 120, 0.35);
+  background: rgba(8, 127, 120, 0.07);
+}
+.do-dont__col--dont {
+  border-color: rgba(200, 67, 55, 0.35);
+  background: rgba(200, 67, 55, 0.06);
+}
+.do-dont__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.do-dont__icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+}
+.do-dont__col--do .do-dont__icon { background: #087f78; }
+.do-dont__col--do .do-dont__head strong { color: var(--vp-c-brand-1); }
+.do-dont__col--dont .do-dont__icon { background: #c84337; }
+.do-dont__col--dont .do-dont__head strong { color: #c84337; }
+.vp-doc .do-dont ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.vp-doc .do-dont li {
+  margin: 6px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vp-c-text-1);
+}
+
+/* =========================================================
+   完成标志条（Step Done Bar）
+   ========================================================= */
+.step-done-bar {
+  margin: 18px 0 24px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--vp-c-brand-1);
+  border-radius: 0 8px 8px 0;
+  background: var(--vp-c-brand-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
+}
+.step-done-bar strong {
+  color: var(--vp-c-brand-1);
+}
+
+/* =========================================================
+   动态指示灯图鉴（LedStatusGuide）
+   ========================================================= */
+.led-panel {
+  margin: 18px 0 24px;
+}
+.led-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.led-panel__era {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+.led-panel__era-btn {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.led-panel__era-btn.is-active {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+.led-panel__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.led-panel__cat-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.led-panel__cat-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.led-panel__cat-btn.is-active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.led-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.led-guide__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+.led-guide__visual {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #11191b;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+.led-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: block;
+  background: #2a3437;
+}
+
+/* ── 真实色表与时序动画（按 led_hw.c 实测时序） ── */
+
+/* 白灯开机 3 闪：0.2s 亮 / 0.2s 灭 ×3 + 停顿 */
+.led-fx--white-boot {
+  background: #eef4f6;
+  box-shadow: 0 0 10px rgba(238, 244, 246, 0.85);
+  animation: fx-white-boot 2.6s linear infinite;
+}
+@keyframes fx-white-boot {
+  0%, 7%   { opacity: 0.92; transform: scale(1); }
+  8%, 15%  { opacity: 0.1;  transform: scale(0.86); }
+  16%, 23% { opacity: 0.92; transform: scale(1); }
+  24%, 31% { opacity: 0.1;  transform: scale(0.86); }
+  32%, 39% { opacity: 0.92; transform: scale(1); }
+  40%, 100%{ opacity: 0.1;  transform: scale(0.86); }
+}
+
+/* 正常就绪：微弱绿灯 20% 亮度，0.2s 亮 / 休止（周期按 4s 缩放演示方便肉眼观察，保持极暗微闪质感） */
+.led-fx--green-heartbeat {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
+  animation: fx-green-heartbeat 4.5s linear infinite;
+}
+@keyframes fx-green-heartbeat {
+  0%, 5%   { opacity: 0.42; transform: scale(0.95); }
+  7%, 100% { opacity: 0.06; transform: scale(0.82); }
+}
+
+/* 新版未连接/配对：蓝灯 B60% 每 2 秒亮 0.2s */
+.led-fx--blue-2s {
+  background: #2563eb;
+  box-shadow: 0 0 9px rgba(37, 99, 235, 0.8);
+  animation: fx-blue-2s 2s linear infinite;
+}
+@keyframes fx-blue-2s {
+  0%, 10%  { opacity: 0.85; transform: scale(1); }
+  12%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* 新版配对/操作成功：先黑 0.6s → 绿灯 100% 快闪 4 次 (0.2s/0.2s) → 0.6s 黑 */
+.led-fx--green-burst4 {
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.95);
+  animation: fx-green-burst4 2.8s linear infinite;
+}
+@keyframes fx-green-burst4 {
+  0%, 21%  { opacity: 0.08; transform: scale(0.84); }
+  22%, 28% { opacity: 1;    transform: scale(1.04); }
+  29%, 35% { opacity: 0.08; transform: scale(0.84); }
+  36%, 42% { opacity: 1;    transform: scale(1.04); }
+  43%, 49% { opacity: 0.08; transform: scale(0.84); }
+  50%, 56% { opacity: 1;    transform: scale(1.04); }
+  57%, 63% { opacity: 0.08; transform: scale(0.84); }
+  64%, 70% { opacity: 1;    transform: scale(1.04); }
+  71%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* 新版陀螺仪校准：青闪 1 次 → 青常亮采集 → 绿闪 4 次 */
+.led-fx--cyan-calib-seq {
+  animation: fx-cyan-calib-seq 6.4s linear infinite;
+}
+@keyframes fx-cyan-calib-seq {
+  /* 青闪 1 次 */
+  0%, 4%   { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; opacity: 0.95; transform: scale(1); }
+  5%, 12%  { background: #22d3ee; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+  /* 青常亮采集 */
+  13%, 58% { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; opacity: 0.88; transform: scale(1); }
+  /* 0.6s 黑过渡 */
+  59%, 67% { background: #22c55e; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+  /* 绿快闪 4 次 */
+  68%, 71% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1;    transform: scale(1.04); }
+  72%, 75% { background: #22c55e; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+  76%, 79% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1;    transform: scale(1.04); }
+  80%, 83% { background: #22c55e; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+  84%, 87% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1;    transform: scale(1.04); }
+  88%, 91% { background: #22c55e; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+  92%, 95% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1;    transform: scale(1.04); }
+  96%, 100%{ background: #22c55e; box-shadow: none;             opacity: 0.08; transform: scale(0.85); }
+}
+
+/* 琥珀色 5 秒呼吸（充电中） */
+.led-fx--amber-breathe {
+  background: #f59e0b;
+  box-shadow: 0 0 11px rgba(245, 158, 11, 0.85);
+  animation: fx-breathe-5s 5s ease-in-out infinite;
+}
+
+/* 紫灯 5 秒呼吸（OTA 无线升级 / 校准数据处理） */
+.led-fx--purple-breathe {
+  background: #a855f7;
+  box-shadow: 0 0 11px rgba(168, 85, 247, 0.85);
+  animation: fx-breathe-5s 5s ease-in-out infinite;
+}
+
+/* 青灯 5 秒呼吸（传感器初始化） */
+.led-fx--cyan-breathe {
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  animation: fx-breathe-5s 5s ease-in-out infinite;
+}
+
+@keyframes fx-breathe-5s {
+  0%   { opacity: 0.08; transform: scale(0.85); }
+  40%  { opacity: 0.95; transform: scale(1.04); }
+  80%  { opacity: 0.08; transform: scale(0.85); }
+  100% { opacity: 0.08; transform: scale(0.85); }
+}
+
+/* 已充满：微弱绿灯常亮 */
+.led-fx--green-dim-solid {
+  background: #22c55e;
+  box-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
+  opacity: 0.42;
+}
+
+/* 低电：琥珀双短闪 (0.1s/0.15s/0.1s) + 停顿 */
+.led-fx--amber-lowbatt {
+  background: #f59e0b;
+  box-shadow: 0 0 11px rgba(245, 158, 11, 0.9);
+  animation: fx-double-short 3.6s linear infinite;
+}
+@keyframes fx-double-short {
+  0%, 3%   { opacity: 1;    transform: scale(1.02); }
+  4%, 8%   { opacity: 0.08; transform: scale(0.84); }
+  9%, 12%  { opacity: 1;    transform: scale(1.02); }
+  13%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* 故障：红灯长闪 2 次 (0.8s 亮 / 0.2s 灭 / 0.8s 亮 / 3.2s 灭，5s 循环) */
+.led-fx--red-fault {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+  animation: fx-red-fault 5s linear infinite;
+}
+@keyframes fx-red-fault {
+  0%, 16%  { opacity: 1;    transform: scale(1.04); }
+  17%, 20% { opacity: 0.08; transform: scale(0.84); }
+  21%, 36% { opacity: 1;    transform: scale(1.04); }
+  37%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* 关机中：青灯渐暗熄灭 */
+.led-fx--cyan-fadeout {
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+  animation: fx-fadeout 2.2s ease-out infinite;
+}
+@keyframes fx-fadeout {
+  0%, 12%  { opacity: 0.08; transform: scale(0.85); }
+  14%      { opacity: 0.95; transform: scale(1.02); }
+  62%      { opacity: 0.08; transform: scale(0.85); }
+  100%     { opacity: 0.08; transform: scale(0.85); }
+}
+
+/* 青灯常亮（按键按下 / 等待静止） */
+.led-fx--cyan-solid {
+  background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+  opacity: 0.9;
+}
+
+/* 青灯每 2 秒闪 2 次（PING 识别） */
+.led-fx--cyan-ping {
+  background: #22d3ee;
+  box-shadow: 0 0 11px rgba(34, 211, 238, 0.9);
+  animation: fx-ping-2s 2s linear infinite;
+}
+
+/* 紫灯每 2 秒闪 2 次（磁校准旋转） */
+.led-fx--purple-ping {
+  background: #a855f7;
+  box-shadow: 0 0 11px rgba(168, 85, 247, 0.9);
+  animation: fx-ping-2s 2s linear infinite;
+}
+@keyframes fx-ping-2s {
+  0%, 10%  { opacity: 1;    transform: scale(1.02); }
+  11%, 20% { opacity: 0.08; transform: scale(0.84); }
+  21%, 30% { opacity: 1;    transform: scale(1.02); }
+  31%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* 琥珀闪 2 次（部分成功） & 红闪 2 次（失败） */
+.led-fx--amber-burst2 {
+  background: #f59e0b;
+  box-shadow: 0 0 11px rgba(245, 158, 11, 0.9);
+  animation: fx-burst2 2.4s linear infinite;
+}
+.led-fx--red-burst2 {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+  animation: fx-burst2 2.4s linear infinite;
+}
+@keyframes fx-burst2 {
+  0%, 24%  { opacity: 0.08; transform: scale(0.84); }
+  25%, 33% { opacity: 1;    transform: scale(1.04); }
+  34%, 42% { opacity: 0.08; transform: scale(0.84); }
+  43%, 51% { opacity: 1;    transform: scale(1.04); }
+  52%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+
+/* DFU 红灯持续闪烁 */
+.led-fx--red-dfu {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+  animation: fx-blink-fast 0.45s linear infinite;
+}
+@keyframes fx-blink-fast {
+  0%, 48%  { opacity: 1;    transform: scale(1.02); }
+  52%, 100%{ opacity: 0.1;  transform: scale(0.85); }
+}
+
+/* ── 旧固件（≤260910）动画 ── */
+.led-fx--yg-heartbeat {
+  background: #84cc16;
+  box-shadow: 0 0 10px rgba(132, 204, 22, 0.85);
+  animation: fx-yg-hb 4.5s linear infinite;
+}
+@keyframes fx-yg-hb {
+  0%, 7%   { opacity: 0.95; transform: scale(1); }
+  9%, 100% { opacity: 0.08; transform: scale(0.84); }
+}
+.led-fx--blue-1s {
+  background: #3b82f6;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.95);
+  animation: fx-blue-1s 1s linear infinite;
+}
+@keyframes fx-blue-1s {
+  0%, 15%  { opacity: 1;    transform: scale(1.04); }
+  18%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+.led-fx--green-burst4-old {
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.95);
+  animation: fx-burst4-old 2.2s linear infinite;
+}
+@keyframes fx-burst4-old {
+  0%, 9%   { opacity: 1;    transform: scale(1.04); }
+  10%, 18% { opacity: 0.08; transform: scale(0.84); }
+  19%, 27% { opacity: 1;    transform: scale(1.04); }
+  28%, 36% { opacity: 0.08; transform: scale(0.84); }
+  37%, 45% { opacity: 1;    transform: scale(1.04); }
+  46%, 54% { opacity: 0.08; transform: scale(0.84); }
+  55%, 63% { opacity: 1;    transform: scale(1.04); }
+  64%, 100%{ opacity: 0.08; transform: scale(0.84); }
+}
+.led-fx--yg-calib-old {
+  animation: fx-yg-calib 5.6s linear infinite;
+}
+@keyframes fx-yg-calib {
+  0%, 9%   { background: #84cc16; box-shadow: 0 0 10px #84cc16; opacity: 1; }
+  10%, 18% { background: #84cc16; box-shadow: none;             opacity: 0.08; }
+  19%, 27% { background: #84cc16; box-shadow: 0 0 10px #84cc16; opacity: 1; }
+  28%, 36% { background: #84cc16; box-shadow: none;             opacity: 0.08; }
+  37%, 68% { background: #84cc16; box-shadow: 0 0 10px #84cc16; opacity: 0.95; }
+  69%, 74% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1; }
+  75%, 79% { background: #22c55e; box-shadow: none;             opacity: 0.08; }
+  80%, 84% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1; }
+  85%, 89% { background: #22c55e; box-shadow: none;             opacity: 0.08; }
+  90%, 94% { background: #22c55e; box-shadow: 0 0 12px #22c55e; opacity: 1; }
+  95%, 100%{ background: #22c55e; box-shadow: none;             opacity: 0.08; }
+}
+.led-fx--orange-breathe {
+  background: #f97316;
+  box-shadow: 0 0 11px rgba(249, 115, 22, 0.9);
+  animation: fx-breathe-5s 4s ease-in-out infinite;
+}
+.led-fx--red-err3 {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+  animation: fx-err3 2.6s linear infinite;
+}
+@keyframes fx-err3 {
+  0%, 8%   { opacity: 1; }
+  9%, 16%  { opacity: 0.08; }
+  17%, 24% { opacity: 1; }
+  25%, 32% { opacity: 0.08; }
+  33%, 40% { opacity: 1; }
+  41%, 100%{ opacity: 0.08; }
+}
+.led-fx--orange-ota {
+  background: #f97316;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.95);
+  animation: fx-blink-fast 0.2s linear infinite;
+}
+
+.led-panel__notes {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  border-radius: 10px;
+  background: var(--vp-c-warning-soft);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
+}
+.led-panel__notes > strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--vp-c-warning-1);
+}
+.vp-doc .led-panel__notes ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.vp-doc .led-panel__notes li {
+  margin: 4px 0;
+}
+
+.led-guide__info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.led-guide__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.led-guide__title strong {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+.led-guide__title code {
+  font-size: 11.5px;
+}
+.led-guide__info p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+/* =========================================================
+   统一页首导语卡（StepMeta）
+   ========================================================= */
+.step-meta {
+  margin: 16px 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.step-meta__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.step-meta__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+.step-meta__pill--accent {
+  border-color: rgba(8, 127, 120, 0.35);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.step-meta__summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-1);
+}
+
+/* =========================================================
+   首页日常上号 3 步速查条
+   ========================================================= */
+.manual-daily {
+  margin-top: 40px;
+  padding: 24px 26px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.manual-daily h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+.manual-daily__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.manual-daily__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+}
+.manual-daily__num {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.manual-daily__list strong {
+  display: block;
+  font-size: 15px;
+  color: var(--vp-c-text-1);
+}
+.manual-daily__list small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+/* 桌面端小截图三列排版 */
+.vp-doc .manual-image-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .setup-stepper__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .manual-daily__list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .setup-stepper__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vp-doc .kit-checklist__grid,
+  .do-dont,
+  .led-guide,
+  .vp-doc .manual-image-grid--three { grid-template-columns: 1fr; }
 }

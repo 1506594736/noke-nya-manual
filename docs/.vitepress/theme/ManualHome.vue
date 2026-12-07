@@ -45,12 +45,20 @@ const t = computed(() =>
         startTitle: 'Set up in this order',
         startLink: 'Start first-time setup',
         startSteps: [
-          { number: '01', title: 'Check contents', text: 'Get to know the trackers, receiver, antenna and charging dock.', href: '/en/info/product', icon: PackageCheck },
-          { number: '02', title: 'Connect & power on', text: 'Attach the receiver antenna, connect to PC and power on the trackers.', href: '/en/guide/quick-start', icon: BatteryCharging },
-          { number: '03', title: 'Assembly & wearing', text: 'Build the chest mount and straps, then wear the trackers.', href: '/en/guide/assembly', icon: SlidersHorizontal },
-          { number: '04', title: 'Configure SlimeVR', text: 'Install the software, detect devices and assign body points.', href: '/en/software/', icon: Settings2 },
-          { number: '05', title: 'VRChat setup', text: 'Complete tracking settings and in-game calibration before playing.', href: '/en/software/vrchat', icon: Radio },
-          { number: '06', title: 'Continuous calibration', text: 'Complete continuous calibration before regular use.', href: '/en/device/continuous-calibration', icon: RefreshCw },
+          { number: '01', title: 'Unboxing & parts', text: 'Identify trackers, receiver, antenna, dock and check off your kit.', href: '/en/guide/unboxing', icon: PackageCheck },
+          { number: '02', title: 'Receiver, power & IMU', text: 'Attach antenna, plug into motherboard USB, power on and run one-time IMU calibration.', href: '/en/guide/quick-start', icon: BatteryCharging },
+          { number: '03', title: 'Assembly & wearing', text: 'Build the chest mount and straps, wear the trackers (or apply stickers in Step 4).', href: '/en/guide/assembly', icon: SlidersHorizontal },
+          { number: '04', title: 'Configure SlimeVR', text: 'Install SlimeVR from Steam, detect trackers, assign body points and apply stickers.', href: '/en/software/', icon: Settings2 },
+          { number: '05', title: 'VRChat setup', text: 'Complete one-time VRChat tracking settings, reset and avatar binding.', href: '/en/software/vrchat', icon: Radio },
+          { number: '06', title: 'Continuous calibration', text: 'Required one-time setup after Full Reset & Mounting Reset for stable daily play.', href: '/en/device/continuous-calibration', icon: RefreshCw },
+        ],
+        dailyKicker: 'Already set up? Daily 3-step quick loop',
+        dailyTitle: 'Every time before playing VRChat',
+        dailyLink: 'Full reset guide',
+        dailySteps: [
+          { num: '1', title: 'Power on & wear', text: 'Put on trackers by sticker labels and press dock SW0 (or side SW0) to turn on.' },
+          { num: '2', title: 'SlimeVR reset', text: 'Run Full Reset (stand straight) → Mounting Reset (skiing pose) → Feet Reset if 8/10-pt.' },
+          { num: '3', title: 'VRChat bind', text: 'Stand straight in VRChat, click Calibrate, align tracker dots and pull triggers.' },
         ],
         workflowKicker: 'Find by symptom',
         workflowTitle: 'What are you experiencing?',
@@ -90,12 +98,20 @@ const t = computed(() =>
         startTitle: '按照这个顺序完成设置',
         startLink: '开始首次使用',
         startSteps: [
-          { number: '01', title: '确认配件', text: '认识追踪器、接收器、天线与充电底座。', href: '/info/product', icon: PackageCheck },
-          { number: '02', title: '连接与开机', text: '安装接收器天线，连接电脑并开启追踪器。', href: '/guide/quick-start', icon: BatteryCharging },
-          { number: '03', title: '组装与佩戴', text: '组装胸挂与绑带，按推荐点位佩戴。', href: '/guide/assembly', icon: SlidersHorizontal },
-          { number: '04', title: '配置 SlimeVR', text: '安装软件、识别设备并完成身体点位分配。', href: '/software/', icon: Settings2 },
-          { number: '05', title: 'VRChat 配置', text: '进入游戏前完成追踪设置与游戏内校准。', href: '/software/vrchat', icon: Radio },
-          { number: '06', title: '持续校准', text: '完成持续校准后再开始日常使用。', href: '/device/continuous-calibration', icon: RefreshCw },
+          { number: '01', title: '开箱与认识配件', text: '对照全家福认清追踪器、接收器、天线、底座，按套餐勾选清点。', href: '/guide/unboxing', icon: PackageCheck },
+          { number: '02', title: '组装接收器与开机', text: '拧上天线、插主板 USB 摆桌面，一键开机并顺手完成首次陀螺仪校准。', href: '/guide/quick-start', icon: BatteryCharging },
+          { number: '03', title: '组装与佩戴', text: '组装胸挂与绑带，按点位图穿戴上身（也可先去第 4 步分配点位贴贴纸后再穿）。', href: '/guide/assembly', icon: SlidersHorizontal },
+          { number: '04', title: '配置 SlimeVR', text: '从 Steam 安装 SlimeVR、识别追踪器、分配身体点位并贴上部位贴纸。', href: '/software/', icon: Settings2 },
+          { number: '05', title: 'VRChat 配置与绑定', text: '完成 VRChat 一次性设置、完整重置/佩戴校准与游戏内对齐绑定。', href: '/software/vrchat', icon: Radio },
+          { number: '06', title: '开启持续校准（必做）', text: '在完整重置与佩戴校准后开启，仅需配置一次即可长期生效。', href: '/device/continuous-calibration', icon: RefreshCw },
+        ],
+        dailyKicker: '已经配好？日常开玩只需 3 步',
+        dailyTitle: '以后每次进 VRChat 前这样操作',
+        dailyLink: '查看完整重置说明',
+        dailySteps: [
+          { num: '1', title: '开机并按贴纸穿戴', text: '底座按左侧 SW0 一键开机，对照贴纸穿戴好追踪器并打开 SlimeVR。' },
+          { num: '2', title: 'SlimeVR 执行重置', text: '站直点「完整重置」→ 滑雪姿势点「佩戴 - 身体」（8/10 点补做脚部佩戴）。' },
+          { num: '3', title: 'VRChat 对齐绑定', text: '进游戏站直点「校准」，对齐圆点后扣动双扳机即可开始游玩。' },
         ],
         workflowKicker: '按现象查找',
         workflowTitle: '你现在遇到了什么？',
@@ -126,7 +142,7 @@ const t = computed(() =>
         <h1>{{ t.titleLine1 }}<br />{{ t.titleLine2 }}</h1>
         <p class="manual-lead">{{ t.lead }}</p>
         <div class="manual-actions">
-          <a class="manual-button manual-button--primary" :href="isEn ? '/en/info/product' : '/info/product'">
+          <a class="manual-button manual-button--primary" :href="isEn ? '/en/guide/unboxing' : '/guide/unboxing'">
             <BookOpen :size="19" />{{ t.primary }}<ArrowRight :size="18" />
           </a>
           <a class="manual-button manual-button--secondary" :href="isEn ? '/en/support/troubleshooting' : '/support/troubleshooting'">
@@ -159,7 +175,7 @@ const t = computed(() =>
           <p>{{ t.startKicker }}</p>
           <h2 id="start-title">{{ t.startTitle }}</h2>
         </div>
-        <a :href="isEn ? '/en/info/product' : '/info/product'">{{ t.startLink }}<ArrowRight :size="18" /></a>
+        <a :href="isEn ? '/en/guide/unboxing' : '/guide/unboxing'">{{ t.startLink }}<ArrowRight :size="18" /></a>
       </div>
       <ol class="manual-step-list">
         <li v-for="step in t.startSteps" :key="step.number">
@@ -171,6 +187,25 @@ const t = computed(() =>
           </a>
         </li>
       </ol>
+
+      <div class="manual-daily">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p>{{ t.dailyKicker }}</p>
+            <h3>{{ t.dailyTitle }}</h3>
+          </div>
+          <a :href="isEn ? '/en/software/vrchat#daily-checklist' : '/software/vrchat#每次开玩前的-3-步准备'">{{ t.dailyLink }}<ArrowRight :size="16" /></a>
+        </div>
+        <ol class="manual-daily__list">
+          <li v-for="d in t.dailySteps" :key="d.num">
+            <span class="manual-daily__num">{{ d.num }}</span>
+            <div>
+              <strong>{{ d.title }}</strong>
+              <small>{{ d.text }}</small>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="manual-workflow" aria-labelledby="workflow-title">

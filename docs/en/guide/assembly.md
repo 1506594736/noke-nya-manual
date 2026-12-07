@@ -1,12 +1,21 @@
-# Assembly & Wearing
+# Step 3: Assembly & Wearing
 
-How securely you wear the trackers and whether their orientation matches the diagrams directly affects calibration and tracking quality. This page covers the GoPro chest mount, strap clips and recommended placement points.
+<StepMeta
+  scene="Assembly & Wearing"
+  duration="~5 min"
+  frequency="Clips once · Wearing every session"
+  summary="Assemble the GoPro chest mount and strap clips, then wear each tracker firmly at the recommended positions. Fit and orientation directly determine tracking stability."
+/>
 
-## GoPro Chest Mount Assembly
+::: tip Wear first or assign first?
+By default, wear the trackers first and identify/stick labels in Step 4. If you prefer assigning trackers and applying the included body-part stickers while seated at your desk first, feel free to jump to [Step 4: SlimeVR Software](/en/software/) and return here afterwards.
+:::
 
-1. Prepare the chest mount, fixing clip and a tracker.
-2. Push the clip into the chest-mount socket following the arrow on the clip.
-3. Slide the tracker in along the slot and confirm the clip is locked.
+## 1. GoPro Chest Mount Assembly
+
+1. Prepare the **chest mount**, **fixing clip**, and **1 tracker**.
+2. Push the clip into the chest-mount socket following the arrow — **never force it backwards**.
+3. Slide the tracker along the slot and confirm it locks securely.
 
 <div class="manual-image-grid manual-image-grid--three">
   <figure>
@@ -23,16 +32,12 @@ How securely you wear the trackers and whether their orientation matches the dia
   </figure>
 </div>
 
-::: warning Mounting direction
-Do not force the clip in the wrong direction, or you may damage it.
-:::
+## 2. Strap Assembly
 
-## Strap Assembly
-
-1. Prepare the strap, tracker clip and quick-release clip.
-2. With the silicone anti-slip side of the strap facing down, attach the strap to the tracker clip.
-3. Snap in the quick-release clip in the correct direction.
-4. Adjust the length, then close the hook-and-loop fastener.
+1. Prepare the **strap**, **tracker clip**, and **quick-release clip**.
+2. With the **silicone anti-slip side facing down** (against your body when worn), attach the strap to the tracker clip.
+3. Snap in the quick-release clip in the right direction.
+4. Adjust length and secure the hook-and-loop fastener.
 
 <div class="manual-image-grid manual-image-grid--two">
   <figure><img src="/images/assembly/strap-parts.png" alt="Parts needed for strap assembly" /><figcaption>Prepare the strap, tracker clip and quick-release clip.</figcaption></figure>
@@ -41,43 +46,53 @@ Do not force the clip in the wrong direction, or you may damage it.
   <figure><img src="/images/assembly/strap-velcro.png" alt="Closing the strap hook-and-loop fastener" /><figcaption>Adjust the length, then close the hook-and-loop fastener.</figcaption></figure>
 </div>
 
-## Recommended Wearing Points
+## 3. Recommended Wearing Points
 
-In the original manual, red markers indicate the recommended 6-point positions, and green markers indicate the extra positions for 8 or 10 points.
+**Red markers** show the core 6-point setup; **green markers** show extra points for 8-point or 10-point kits (labels outside the dotted lines name each point).
 
-::: warning Note
-The text outside the dotted lines next to the markers is the name of each point.
+::: tip Tip for 8-point / 10-point kits
+If you bought an 8- or 10-point kit, start with just the **6-point (red) setup** for your first run, then add the extra trackers once comfortable.
 :::
-
-| Setup | Description |
-| --- | --- |
-| 6 points | Base recommended setup; wear according to the red markers |
-| 8 points | Adds two extra points on top of the 6-point setup |
-| 10 points | Adds two more points on top of the 8-point setup |
 
 <div class="manual-image-grid manual-image-grid--two">
   <figure>
-    <img src="/images/wearing/six-point.png" alt="Recommended wearing points for the six-point tracker setup" />
-    <figcaption>6-point wearing setup.</figcaption>
+    <img src="/images/wearing/six-point.png" alt="Recommended wearing points for the 6-point setup" />
+    <figcaption>6-point recommended layout (red markers).</figcaption>
   </figure>
   <figure>
-    <img src="/images/wearing/eight-ten-point.png" alt="Recommended wearing points for the eight or ten point tracker setup" />
-    <figcaption>8-point or 10-point wearing setup.</figcaption>
+    <img src="/images/wearing/eight-ten-point.png" alt="Recommended wearing points for the 8-point or 10-point setup" />
+    <figcaption>8-point or 10-point layout (red + green markers).</figcaption>
   </figure>
 </div>
 
-### Wearing notes for each point
+### Key Notes by Body Part
 
-- **Chest tracker**: secure it to your chest with the GoPro chest mount and chest-mount tracker clip, at about heart height — keep it centered on your body.
-- **Hip tracker**: wear it at your lower abdomen (about 10 cm below the navel), not on the belly. When sitting, check that the tracker is not pushed out of position by the belly; if it is, wear it on the back at the same spot instead (uneven legs when sitting is often caused by the hip tracker being squeezed).
-- **Thigh tracker**: wear it on the front of the thigh just above the knee — do not wear it on the side. After fastening, move the joint to make sure the tracker does not shift or wobble; if it does, adjust the strap position or tighten it.
-- **Shin tracker**: wear it at the position shown in the diagram, as low as possible, but make sure ankle movement does not push the tracker out of place.
-- **Upper-arm tracker**: wear it just above the first arm joint; direction does not matter much. Move your arm to make sure joint movement does not shift the tracker.
-- **Foot tracker**: wear it on the middle of the foot, pointing up, and make sure movement does not push it out of place.
+| Body Part | Strap / Mount | Placement Tips |
+| :--- | :--- | :--- |
+| **Chest** | GoPro chest mount | Center of chest around heart height. |
+| **Hip / Waist** | 86 cm long strap | Lower abdomen (~10 cm below navel), **not on the stomach**; if sitting pushes or tilts it, move it to the **lower back** at the same height. |
+| **Left / Right Thigh** | 56 cm medium straps | Directly on the **front** above the knee — **never on the outer side**; lift your legs to ensure zero wobble. |
+| **Left / Right Ankle** | 30 cm short straps | Low on the shin above the ankle without being pushed by foot flexion. |
+| **Upper Arms (Extra)** | 30 cm short straps | Above the elbow joint; bend arms to verify it stays put. |
+| **Feet (Extra)** | 30 cm short straps | Centered on top of each foot facing upward. |
 
-## Wearing Checklist
+## 4. Wearing Check
 
-- Trackers on left and right symmetric positions should be at roughly the same height.
-- Straps should fit snugly without restricting blood flow or joint movement.
-- Tracker orientation should match the diagrams.
-- After intense movement, if any strap has shifted, re-run the wearing calibration.
+<DoDontCard
+  do-title="Good fit"
+  dont-title="Causes twisted tracking"
+  :do-items="[
+    'Keep left and right symmetric trackers at matching heights',
+    'Straps sit snug without sliding while still comfortable for joint movement',
+    'Squat, lift knees and turn around to verify no tracker slips or flips'
+  ]"
+  :dont-items="[
+    'Mounting thigh trackers on the side of the thigh, or hip tracker too high on the belly',
+    'Loose straps that slide down clothing during movement',
+    'Forcing clips in backwards'
+  ]"
+/>
+
+<div class="step-done-bar">
+  <strong>Done when:</strong> All trackers are securely worn at their target positions and do not shift when moving.
+</div>

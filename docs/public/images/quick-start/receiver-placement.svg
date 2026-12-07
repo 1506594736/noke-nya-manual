@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340">
+  <defs>
+    <style>
+      .bg { fill: #f6f9f9; }
+      .good { fill: #f1fbf9; stroke: #7cc9be; stroke-width: 1.8; rx: 12; }
+      .bad { fill: #fdf4f3; stroke: #e3a7a0; stroke-width: 1.8; rx: 12; }
+      .title-g { font-family: "Microsoft YaHei UI", sans-serif; font-size: 16px; font-weight: 700; fill: #075954; }
+      .title-b { font-family: "Microsoft YaHei UI", sans-serif; font-size: 16px; font-weight: 700; fill: #a62c22; }
+      .txt { font-family: "Microsoft YaHei UI", sans-serif; font-size: 13px; fill: #2b3f42; }
+      .sub { font-family: "Microsoft YaHei UI", sans-serif; font-size: 12px; fill: #5e7275; }
+      .pc { fill: #29383c; rx: 8; }
+      .desk { fill: #dce7e6; rx: 4; }
+      .rx { fill: #087f78; rx: 5; }
+      .rx-bad { fill: #c84337; rx: 5; }
+    </style>
+  </defs>
+  <rect class="bg" width="880" height="340" rx="14" />
+
+  <!-- Good placement -->
+  <rect class="good" x="20" y="20" width="410" height="300" rx="12" />
+  <text class="title-g" x="42" y="54">✅ 推荐接法：主板 USB + 摆在桌面空旷处</text>
+  <!-- Desk -->
+  <rect class="desk" x="42" y="210" width="366" height="12" rx="4" />
+  <!-- PC tower -->
+  <rect class="pc" x="56" y="106" width="90" height="104" rx="8" />
+  <text x="101" y="152" text-anchor="middle" fill="#e6f2f1" font-size="12" font-family="Microsoft YaHei UI" font-weight="700">电脑主机</text>
+  <text x="101" y="172" text-anchor="middle" fill="#9bc9c4" font-size="11" font-family="Microsoft YaHei UI">后置主板 USB</text>
+  <!-- USB cable -->
+  <path d="M146 178 C198 178, 210 198, 272 198" stroke="#087f78" stroke-width="4" fill="none" stroke-linecap="round" />
+  <!-- Receiver on desk -->
+  <rect class="rx" x="272" y="170" width="54" height="40" rx="5" />
+  <rect x="295" y="114" width="8" height="56" rx="4" fill="#1d2a2d" />
+  <path d="M276 126 Q264 140 276 154 M322 126 Q334 140 322 154" stroke="#087f78" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <text class="txt" x="42" y="254">1. 优先插电脑主板后置 USB 口（或笔记本机身 USB 口）</text>
+  <text class="sub" x="42" y="278">2. 用 USB 延长线把接收器放到桌面开阔处，视线能直接看到游玩区域</text>
+  <text class="sub" x="42" y="298">3. 保持天线竖直朝上，远离路由器与金属遮挡</text>
+
+  <!-- Bad placement -->
+  <rect class="bad" x="450" y="20" width="410" height="300" rx="12" />
+  <text class="title-b" x="472" y="54">❌ 避免这样：藏机箱后面 / 无供电扩展坞</text>
+  <rect class="desk" x="472" y="210" width="366" height="12" rx="4" />
+  <!-- Metal PC case blocking -->
+  <rect class="pc" x="556" y="100" width="110" height="110" rx="8" />
+  <text x="611" y="150" text-anchor="middle" fill="#e6f2f1" font-size="12" font-family="Microsoft YaHei UI" font-weight="700">金属机箱遮挡</text>
+  <text x="611" y="170" text-anchor="middle" fill="#f3b2ac" font-size="11" font-family="Microsoft YaHei UI">信号被屏蔽</text>
+  <!-- Receiver stuck behind case -->
+  <rect class="rx-bad" x="512" y="166" width="40" height="34" rx="5" />
+  <rect x="528" y="122" width="7" height="44" rx="3" fill="#8b2820" />
+  <!-- Cross mark -->
+  <line x1="686" y1="126" x2="722" y2="162" stroke="#c84337" stroke-width="4" stroke-linecap="round" />
+  <line x1="722" y1="126" x2="686" y2="162" stroke="#c84337" stroke-width="4" stroke-linecap="round" />
+  <text class="txt" x="472" y="254">1. 不要把接收器塞在金属机箱背面或桌底死角</text>
+  <text class="sub" x="472" y="278">2. 不要插在无独立供电的多口 USB Hub / 显示器 USB 口上</text>
+  <text class="sub" x="472" y="298">3. 容易导致追踪器频繁断连、延迟飙升或软件搜不到设备</text>
+</svg>

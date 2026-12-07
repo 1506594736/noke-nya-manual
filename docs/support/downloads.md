@@ -6,11 +6,7 @@
 
 ## SlimeVR 软件
 
-- [SlimeVR 官方网站](https://slimevr.dev/) — 官方下载页（部分地区访问可能需要代理）
-
-::: tip 无法下载？
-如果 SlimeVR 官网无法下载（部分地区访问受限），可加入售后 QQ 群 [1102960192](https://qm.qq.com/q/AFd83favza) 获取帮助。
-:::
+- **Steam 商店直接下载（推荐）**：打开 Steam 搜索 **SlimeVR** 免费安装，或直接访问 [SlimeVR Steam 商店页](https://store.steampowered.com/app/3679540/SlimeVR/)。
 
 ## Neko Nya 固件与工具
 

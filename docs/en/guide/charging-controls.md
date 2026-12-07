@@ -8,7 +8,7 @@
 | Tracker | Off | Press the side button | Power on the tracker individually |
 | Receiver | Trackers on | Press the batch power-off button | Power off the trackers in batch |
 
-In the original manual, the button on the trackers and charging dock is labeled `SW0`; the metal button on the left side of the receiver is labeled `SWO`, and the small hole on the right is `RST`.
+The function button on the trackers and charging dock is silk-screened `SW0`; the metal button on the left side of the receiver is `SWO`, and the small hole on the right is `RST`.
 
 <div class="manual-image-grid manual-image-grid--three">
   <figure><img src="/images/controls/step-01.png" alt="SW0 button location on the charging dock" /><figcaption>SW0 button location on the charging dock.</figcaption></figure>
@@ -41,14 +41,9 @@ Holding the receiver button clears all paired device records. Only do this when 
 
 ## Indicator Lights
 
-Indicator behavior can change with firmware versions; the table below covers common states.
+LED patterns were redesigned in firmware `261120`. Switch between **New Firmware (261120+)** and **Legacy Firmware (≤260910)** below to match your tracker's exact colors and blink rhythm:
 
-| Scenario | Indicator |
-| --- | --- |
-| Waiting to pair (pairing mode) | Blue light blinks once per second |
-| Pairing succeeded | Tracker switches to green light blinking quickly 4 times |
-| Gyroscope calibration (double-press `SW0`) | Green light blinks once, stays on for about 4-6 s, then blinks 3-4 times to signal completion |
-| DFU firmware mode (`RST` quick-press 3 times, or `SW0` quick-press 4-6 times) | Red light blinks |
+<LedStatusGuide mode="full" />
 
 For pairing steps, see [Add or Replace Trackers](/en/guide/add-tracker).
 

@@ -4,11 +4,11 @@ Calibration falls into two types: gyroscope zero-bias calibration is normally on
 
 ## Gyroscope Zero-Bias Calibration
 
-1. Wear the trackers for about 20 minutes before calibrating to reduce errors caused by temperature changes.
+1. **Temperature requirement (important in winter)**: In winter or cold rooms, the large gap between room temperature and body temperature can cause **thermal drift**. Warm the trackers to **30°C – 40°C** first (check each tracker's temperature in SlimeVR) before calibrating.
 2. Keep the trackers on, place all devices into the charging dock as soon as possible, and put the dock on a stable, level surface.
-3. Double-press the `SW0` button on the dock to enter calibration mode; you can also double-press the side button on each tracker.
+3. **Press the `SW0` button on the left side of the charging dock twice** to enter calibration mode; you can also double-press the side button on each tracker.
 4. Keep the time from removing the trackers to finishing calibration within about 1 minute. Do not touch or move the trackers during calibration.
-5. Calibration is complete when the indicator blinks, stays on for about 6 seconds, then blinks 3-4 times.
+5. On new firmware (261120+), calibration is complete after **cyan 1× → solid cyan 4–6 s → green 4×** (legacy ≤260910: yellow-green slow blink → solid → green 4×).
 
 <div class="manual-image-grid manual-image-grid--two">
   <figure><img src="/images/calibration/step-01.png" alt="SW0 and RST button locations on the charging dock" /><figcaption>Double-press the SW0 button on the dock to start calibration.</figcaption></figure>
